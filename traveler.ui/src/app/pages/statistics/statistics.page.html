@@ -1,0 +1,42 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-toggle>
+        <ion-button fill="clear">
+          <ion-icon name="menu-outline" slot="icon-only"></ion-icon>
+        </ion-button>
+      </ion-menu-toggle>
+    </ion-buttons>
+    <ion-title>Statistici</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+<!--  <ion-header collapse="condense">-->
+<!--    <ion-toolbar>-->
+<!--      <ion-title size="large">Statistici</ion-title>-->
+<!--    </ion-toolbar>-->
+<!--  </ion-header>-->
+
+  <ion-grid *ngIf="statistics">
+    <h4>Statistici pe luna</h4>
+    <ion-row class="ion-justify-content-around">
+      <ion-col size-md="6" size-lg="4" size-xs="12">
+          <p-chart type="bar" [data]="monthBarChartData"/>
+      </ion-col>
+      <ion-col size-md="6" size-lg="4" size-xs="12">
+        <p-chart type="bar" [data]="attractionBarChartData"/>
+      </ion-col>
+    </ion-row>
+    <h4>Statistici per atractie</h4>
+    <ion-row class="ion-justify-content-around">
+      <ion-col size-md="6" size-lg="4" size-xs="12">
+        <p-chart type="pie" [data]="attractionRevenueData" />
+      </ion-col>
+      <ion-col size-md="6" size-lg="4" size-xs="12">
+        <p-chart type="pie" [data]="attractionBookingData" />
+      </ion-col>
+    </ion-row>
+
+  </ion-grid>
+</ion-content>

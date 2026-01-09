@@ -1,0 +1,61 @@
+<ion-content [fullscreen]="true">
+  <ion-grid class="ion-margin-top">
+    <ion-row class="ion-justify-content-center">
+      <ion-col size-lg="4" size-md="6" size-sm="8" size-xs="12">
+        <ion-card>
+          <ion-card-header>
+            <ion-card-title>Inregistrare</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            <form (ngSubmit)="onRegister()" [formGroup]="registerForm" class="login-form">
+              <ion-item class="styled-item">
+                <ion-label position="floating">Email</ion-label>
+                <ion-input type="email" formControlName="email"></ion-input>
+              </ion-item>
+              <ion-note color="danger" *ngIf="email?.invalid && (email?.dirty || email?.touched)">
+                <ion-text *ngIf="email?.errors?.['required']">Email-ul este obligatoriu</ion-text>
+                <ion-text *ngIf="email?.errors?.['email']">Introduceti un e-mail valid</ion-text>
+              </ion-note>
+
+              <ion-item class="styled-item">
+                <ion-label position="floating">Nume complet</ion-label>
+                <ion-input type="text" formControlName="fullName"></ion-input>
+              </ion-item>
+              <ion-note color="danger" *ngIf="fullName?.invalid && (fullName?.dirty || fullName?.touched)">
+                <ion-text *ngIf="fullName?.errors?.['required']">Numele complet este obligatoriu</ion-text>
+              </ion-note>
+
+
+              <ion-item class="styled-item">
+                <ion-label position="floating">Parola</ion-label>
+                <ion-input type="password" formControlName="password"></ion-input>
+              </ion-item>
+              <ion-note color="danger" *ngIf="password?.invalid && (password?.dirty || password?.touched)">
+                <ion-text *ngIf="password?.errors?.['required']">Parola este obligatorie</ion-text>
+                <ion-text *ngIf="password?.errors?.['minlength']">Prola trebuie sa contina cel putin 6 caractere
+                </ion-text>
+              </ion-note>
+
+              <ion-item *ngIf="registerRoles">
+                <ion-select formControlName="role" i18n-label label="Rol">
+                  <ion-select-option *ngFor="let role of registerRoles" value="{{role.id}}">{{ role.name }}
+                  </ion-select-option>
+                </ion-select>
+              </ion-item>
+              <app-address-search [counties]="counties"
+                                  [addressForm]="registerForm.controls.address"></app-address-search>
+
+              <ion-button expand="block" type="submit" [disabled]="registerForm.invalid" class="login-button">
+                Inregistrare
+              </ion-button>
+
+              <ion-text class="forgot-password" color="medium" (click)="onLoginClicked()">
+                Login
+              </ion-text>
+            </form>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

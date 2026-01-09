@@ -1,0 +1,128 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="end">
+      <ion-button (click)="cancel()" i18n>Anulare</ion-button>
+    </ion-buttons>
+    <ion-title i18n>{{ type === 'add' ? 'Adaugare' : 'Actualizare' }} atractie</ion-title>
+  </ion-toolbar>
+</ion-header>
+<ion-content class="ion-padding">
+
+  <ion-spinner *ngIf="!attractionDataResponse"></ion-spinner>
+
+  <div *ngIf="attractionDataResponse">
+    <form (ngSubmit)="submitForm()" [formGroup]="addAttractionForm" novalidate>
+      <ion-item>
+        <!--        <ion-label i18n>Title</ion-label>-->
+        <ion-input formControlName="title" i18n-label label="Titlu" labelPlacement="floating"></ion-input>
+      </ion-item>
+      <ion-item>
+        <!--        <ion-label i18n>Description</ion-label>-->
+        <ion-textarea formControlName="description" i18n-label label="Descriere"
+                      labelPlacement="floating"></ion-textarea>
+      </ion-item>
+      <ion-item>
+        <ion-select formControlName="type" i18n-label label="Tip">
+          <ion-select-option *ngFor="let type of attractionDataResponse?.types" [value]="type.id">{{ type.name }}
+          </ion-select-option>
+        </ion-select>
+      </ion-item>
+      <ion-item>
+        <ion-select [multiple]="true" formControlName="facilities" i18n-label label="Facilitati">
+          <ion-select-option *ngFor="let facility of attractionDataResponse?.facilities" [value]="facility.id">
+            {{ facility.type }}
+          </ion-select-option>
+        </ion-select>
+      </ion-item>
+      <ion-item-divider class="ion-padding-top heading-label">
+        <ion-label>Politici</ion-label>
+      </ion-item-divider>
+      <ion-list>
+        <ion-item *ngFor="let policy of policies; let i = index">
+          <ion-label>
+            {{ policy.name }} - {{ policy.description }}
+          </ion-label>
+          <ion-button color="danger" slot="end" (click)="removePolicyFromList(i)">Sterge</ion-button>
+        </ion-item>
+      </ion-list>
+
+
+      <form [formGroup]="addPolicyForm">
+        <!-- ion-select -->
+        <ion-item>
+          <!--              <ion-label>Option</ion-label>-->
+          <ion-select i18n-label label="Tip politica" formControlName="policyId">
+            <ion-select-option *ngFor="let policy of attractionDataResponse?.policyTypes" [value]="policy">
+              {{ policy.name }}
+            </ion-select-option>
+          </ion-select>
+
+        </ion-item>
+        <ion-item>
+          <ion-textarea placeholder="Descriere" formControlName="policyDescription"></ion-textarea>
+        </ion-item>
+
+        <ion-button expand="block" (click)="addPolicy()">Adauga in lista</ion-button>
+      </form>
+      <ion-item-divider class="ion-padding-top heading-label">
+        <ion-label>Properietar</ion-label>
+      </ion-item-divider>
+      <ion-item [button]="true" [detail]="false" id="select-owners">
+        <ion-label>Proprietar</ion-label>
+        <div slot="end" id="selected-owner">{{ selectedOwnerText }}</div>
+      </ion-item>
+      <ion-item-divider class="ion-padding-top heading-label">
+        <ion-label>Pret</ion-label>
+      </ion-item-divider>
+      <ion-item>
+        <ion-input formControlName="price" label="Valoare" type="number" placeholder="000"></ion-input>
+        <ion-select formControlName="priceUnit" i18n-label label="/">
+          <ion-select-option *ngFor="let unit of attractionDataResponse?.priceUnits"
+                             [value]="unit.id">{{ unit.name }}
+          </ion-select-option>
+        </ion-select>
+      </ion-item>
+      <ion-item-divider class="ion-padding-top heading-label">
+        <ion-label>Detalii adresa</ion-label>
+      </ion-item-divider>
+      <app-address-search [counties]="attractionDataResponse.counties"
+                          [addressForm]="addAttractionForm.controls.address"></app-address-search>
+
+      <ion-item-divider class="ion-padding-top heading-label">
+        <ion-label>Poze (maxim 2.5MB/poza)</ion-label>
+      </ion-item-divider>
+
+      <ion-grid>
+        <ion-row>
+          <ion-col *ngFor="let file of maxNrOfFiles; index as i" size-xs="6" size-md="4">
+            <app-file-upload (onFileUpload)="onFileUpload($event, i)"
+                             [base64Image]="uploadedFiles[i]? uploadedFiles[i].base64Data : null"></app-file-upload>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+
+      <ion-row>
+        <ion-col>
+          <ion-button [disabled]="!addAttractionForm.valid" expand="block" i18n
+                      type="submit">{{ type === 'add' ? 'Adauga' : 'Actualizare' }}
+          </ion-button>
+        </ion-col>
+      </ion-row>
+    </form>
+  </div>
+  <ion-modal trigger="select-owners" #ownersModal>
+    <ng-template>
+      <app-typehead
+        class="ion-page"
+        title="Proprietari"
+        [items]="attractionDataResponse.owners"
+        [selectedItems]="selectedOwner"
+        [multiple]="false"
+        (selectionChange)="ownerSelectionChanged($event);ownersModal.dismiss()"
+        (selectionCancel)="ownersModal.dismiss()"
+      ></app-typehead>
+    </ng-template>
+  </ion-modal>
+</ion-content>
+
+

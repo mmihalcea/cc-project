@@ -1,0 +1,42 @@
+<ion-grid>
+  <form [formGroup]="filterForm" class="login-form">
+    <ion-row style="margin-inline: 10px">
+      <ion-col size-md="3" size-xs="12">
+        <ion-input formControlName="title" fill="outline" i18n-label label="Cautare..." (ionChange)="filterText($event)"></ion-input>
+      </ion-col>
+
+      <ion-col size-md="2" offset-md="1" offset-xs="0" size-xs="12">
+        <ion-select formControlName="distance" i18n-label label="Distanta (m)" fill="outline" (ionChange)="doFilter()">
+          <ion-select-option *ngFor="let option of distanceOptions" [value]="option">
+            {{ option }}
+          </ion-select-option>
+        </ion-select>
+      </ion-col>
+
+      <ion-col size-md="2" size-xs="12">
+        <ion-select formControlName="attractionTypes" i18n-label label="Tip atractie" fill="outline" multiple="true" (ionChange)="doFilter()">
+          <ion-select-option *ngFor="let type of attractionsFilter?.attractionTypes" [value]="type.id">
+            {{ type.name }}
+          </ion-select-option>
+        </ion-select>
+      </ion-col>
+
+      <ion-col size-md="2" size-xs="12">
+        <ion-select formControlName="facilities" i18n-label label="Facilitati" fill="outline" multiple="true" (ionChange)="doFilter()">
+          <ion-select-option *ngFor="let type of attractionsFilter?.facilities" [value]="type.id">
+            {{ type.name }}
+          </ion-select-option>
+        </ion-select>
+      </ion-col>
+
+      <ion-col size-md="2" size-xs="12">
+        <ion-select formControlName="sortField" i18n-label label="Sortare" fill="outline" multiple="false" (ionChange)="doFilter()" [compareWith]="compareSortFields">
+          <ion-select-option *ngFor="let sortField of attractionsFilter?.sortFields" [value]="sortField.field">
+            {{ sortField.label }}
+          </ion-select-option>
+        </ion-select>
+      </ion-col>
+
+    </ion-row>
+  </form>
+</ion-grid>

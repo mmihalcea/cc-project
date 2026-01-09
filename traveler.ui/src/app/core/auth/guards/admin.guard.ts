@@ -1,0 +1,9 @@
+import {CanActivateFn} from '@angular/router';
+import {inject} from "@angular/core";
+import {TokenStorageService} from "../token-storage.service";
+import {Role} from "../../../utils/role";
+
+export const adminGuard: CanActivateFn = (route, state) => {
+  const tokenStorageService = inject(TokenStorageService);
+  return tokenStorageService.getAuthorities().includes(Role.ADMIN);
+};

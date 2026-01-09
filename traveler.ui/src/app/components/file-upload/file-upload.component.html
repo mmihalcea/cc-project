@@ -1,0 +1,36 @@
+<div
+  (dragover)="onDragOver($event)"
+  (drop)="onFileDrop($event)"
+  [class.error]="uploadError"
+  [class.success]="uploadSuccess"
+  class="file-upload-wrapper"
+>
+  <input
+    #fileInput
+    (change)="onFileChange($event)"
+    accept="image/*"
+    hidden
+    type="file"
+  />
+  <div (click)="fileInput.click()" class="file-dropper">
+    <!--    <mat-icon>upload</mat-icon>-->
+    <p>Incarcati fisier</p>
+    <div *ngIf="imageName() || imagePreview">
+      <div *ngIf="selectedFile || imagePreview()">
+        <img
+          [src]="imagePreview()"
+          alt="Image Preview"
+          class="image-preview"
+        />
+        <p>
+          <span class="image-name">{{ imageName() }}</span> ({{
+            fileSize()
+          }} KB)
+        </p>
+        <ion-button fill="clear" (click)="removeImage($event)">
+          <ion-icon name="trash-outline" color="danger"></ion-icon>
+        </ion-button>
+      </div>
+    </div>
+  </div>
+</div>

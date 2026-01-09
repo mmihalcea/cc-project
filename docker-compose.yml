@@ -1,0 +1,103 @@
+services:
+  # PostgreSQL Database with PostGIS
+  postgres:
+    image: postgis/postgis:15-3.3
+    container_name: traveler-postgres
+    environment:
+      POSTGRES_DB: traveler
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Authentication Microservice
+  traveler-auth:
+    build:
+      context: ./traveler-auth.rest-api
+      dockerfile: Dockerfile
+    container_name: traveler-auth
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/traveler
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: postgres
+      JWT_SECRET: 404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  # Database Microservice
+  traveler-db:
+    build:
+      context: ./traveler-db.rest-api
+      dockerfile: Dockerfile
+    container_name: traveler-db
+    ports:
+      - "8081:8081"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/traveler
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: postgres
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  # Business Logic Microservice
+  traveler-business:
+    build:
+      context: ./traveler-business.rest-api
+      dockerfile: Dockerfile
+    container_name: traveler-business
+    ports:
+      - "8082:8082"
+    environment:
+      TRAVELER_DB_URL: http://traveler-db:8081
+      TRAVELER_AUTH_URL: http://traveler-auth:8080
+      JWT_SECRET: 404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970
+    depends_on:
+      - traveler-auth
+      - traveler-db
+
+  # Frontend UI
+  traveler-ui:
+    build:
+      context: ./traveler.ui
+      dockerfile: Dockerfile
+    container_name: traveler-ui
+    ports:
+      - "8100:80"
+    environment:
+      API_URL: http://localhost:8082
+    depends_on:
+      - traveler-business
+
+  # Adminer - Database Management GUI (0.3p requirement)
+  adminer:
+    image: adminer:latest
+    container_name: traveler-adminer
+    ports:
+      - "8090:8080"
+    depends_on:
+      - postgres
+
+  # Portainer - Container Management GUI (0.3p requirement)
+  portainer:
+    image: portainer/portainer-ce:latest
+    container_name: traveler-portainer
+    ports:
+      - "9000:9000"
+    volumes:
+      - //var/run/docker.sock:/var/run/docker.sock
+      - portainer_data:/data
+
+volumes:
+  postgres_data:
+  portainer_data:

@@ -1,0 +1,146 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="attractions"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ details?.title }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" color="light" >
+  <!--  <ion-header collapse="condense">-->
+  <!--    <ion-toolbar>-->
+  <!--      <ion-title size="large">{{details?.title}}</ion-title>-->
+  <!--    </ion-toolbar>-->
+  <!--  </ion-header>-->
+  <ion-grid class="ion-no-padding" [fixed]="true">
+    <ion-row class="ion-justify-content-center">
+      <ion-col class="ion-no-margin ion-no-padding">
+        <div *ngIf="details?.images">
+          <p-galleria [value]="images" [showItemNavigators]="true" [showThumbnails]="false" [circular]="false" >
+            <ng-template #item let-item>
+              <img [src]="item.itemImageSrc" style="width: 100%; display: block; max-height: 300px; object-fit: cover"/>
+            </ng-template>
+            <ng-template #thumbnail let-item>
+              <img [src]="item.thumbnailImageSrc" style="display: block;"/>
+            </ng-template>
+          </p-galleria>
+        </div>
+      </ion-col>
+    </ion-row>
+
+
+    <ion-row class="card-row ion-margin-top ion-padding">
+      <ion-col size="12"><h2>Descriere</h2></ion-col>
+      <ion-item-divider></ion-item-divider>
+      <ion-col size="12"><p>{{ details?.description }}</p></ion-col>
+    </ion-row>
+
+    <ion-row class="card-row ion-margin-top ion-padding">
+      <ion-col size="12"><h2>Facilitati</h2></ion-col>
+      <ion-item-divider></ion-item-divider>
+      <ion-col size-lg="4" size-md="6" size-sm="10" size-xs="12" size-xl="4"
+               *ngFor="let facility of details?.facilities" style="display: flex; align-items: center">
+        <ion-col size="2">
+          <ng-container *ngIf="facility.iconName.indexOf('&') === -1; else composedIcon">
+            <ng-container *ngIf="facility.iconName.indexOf('_') === -1; else customIcon">
+              <ion-icon [name]="facility.iconName"></ion-icon>
+            </ng-container>
+            <ng-template #customIcon>
+              <ion-icon [src]="'assets/icon/' + facility.iconName"></ion-icon>
+            </ng-template>
+
+          </ng-container>
+          <ng-template #composedIcon>
+            <ion-icon [name]="facility.iconName.substring(0, facility.iconName.indexOf('&'))"></ion-icon>
+            <ion-icon [name]="facility.iconName.substring(facility.iconName.indexOf('&') +1)"></ion-icon>
+          </ng-template>
+
+        </ion-col>
+        <ion-col><p>{{ facility.type }}</p></ion-col>
+      </ion-col>
+    </ion-row>
+
+    <ion-row class="card-row ion-margin-top ion-padding">
+      <ion-col size="12"><h2>Politici</h2></ion-col>
+      <ion-item-divider></ion-item-divider>
+      <ion-col size-lg="6" size-md="6" size-sm="10" size-xs="12" size-xl="6"
+               *ngFor="let policy of details?.policies">
+        <p>{{ policy.type }}</p>
+        <p>{{ policy.description }}</p>
+      </ion-col>
+    </ion-row>
+
+    <ion-row class="card-row ion-margin-top ion-margin-bottom ion-padding">
+      <ion-col size="12"><h2>Recenzii</h2></ion-col>
+      <ion-item-divider></ion-item-divider>
+      <ion-col size="12">
+        <app-attraction-reviews [attractionId]="details?.id" [reviews]="details?.reviews"></app-attraction-reviews>
+      </ion-col>
+    </ion-row>
+
+  </ion-grid>
+
+
+  <main>
+    <div id="ol-map-details" class="map-container">
+    </div>
+    <div #popup class="popup" [hidden]="true"></div>
+  </main>
+
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button id="booking-button">
+      <ion-icon name="calendar" color="light"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+  <ion-modal trigger="booking-button" [keepContentsMounted]="true" style="--max-width:  430px; --max-height: 370px">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar>
+          <ion-buttons slot="end">
+            <ion-button (click)="cancel()">Anulare</ion-button>
+          </ion-buttons>
+          <ion-title>Rezervare</ion-title>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content class="ion-padding">
+        <form [formGroup]="bookingForm" (ngSubmit)="bookAttraction()">
+          <ion-item>
+            <ion-label>Data inceput</ion-label>
+            <ion-datetime-button datetime="startDate"></ion-datetime-button>
+          </ion-item>
+          <ion-item>
+            <ion-label>Data sfarsit</ion-label>
+            <ion-datetime-button datetime="endDate"></ion-datetime-button>
+          </ion-item>
+          <ion-item>
+            <ion-input label="Cantitate" formControlName="quantity"></ion-input>
+          </ion-item>
+          <ion-grid>
+            <ion-row class="ion-justify-content-center">
+              <ion-col size="3">
+                <ion-button type="submit">Rezerva</ion-button>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+          <ion-modal [keepContentsMounted]="true">
+            <ng-template>
+              <ion-datetime id="startDate" [min]="today" [isDateEnabled]="isBeforeEndDate" formControlName="startDate"
+                            minuteValues="0,15,30,45"></ion-datetime>
+            </ng-template>
+          </ion-modal>
+
+          <ion-modal [keepContentsMounted]="true">
+            <ng-template>
+              <ion-datetime size="cover" id="endDate" [min]="today" formControlName="endDate"
+                            minuteValues="0,15,30,45"></ion-datetime>
+            </ng-template>
+          </ion-modal>
+        </form>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+
+</ion-content>

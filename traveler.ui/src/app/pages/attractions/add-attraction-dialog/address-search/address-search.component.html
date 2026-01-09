@@ -1,0 +1,45 @@
+<form [formGroup]="addressForm">
+  <ion-item>
+    <ion-select formControlName="county" i18n-label label="Judet">
+      <ion-select-option *ngFor="let county of counties"
+                         [value]="county.id">{{ county.name }}
+      </ion-select-option>
+    </ion-select>
+  </ion-item>
+
+  <ion-searchbar *ngIf="addressForm.value.county" (ionChange)="searchStreet($event.target.value)"
+                 (ionClear)="clearSearchedAddress()"
+                 placeholder="Cautati adresa"></ion-searchbar>
+  <div *ngIf="!selectedAddress;else addressSelected">
+    <ion-list class="bg-transparent " lines="none" *ngFor="let address of foundAddresses" color="none">
+      <ion-item color="none">
+        <ion-card>
+          <ion-card-content>
+            <h2>{{ address.display_name }}</h2>
+            <ion-button fill="clear" (click)="selectAddress(address)">Selecteaza</ion-button>
+          </ion-card-content>
+        </ion-card>
+      </ion-item>
+    </ion-list>
+  </div>
+  <ng-template #addressSelected>
+    <ion-item>
+      <p>{{ selectedAddress?.display_name }}</p>
+      <ion-button fill="clear" (click)="backToAddressResults()">
+        <ion-icon color="danger" name="trash-outline"></ion-icon>
+      </ion-button>
+    </ion-item>
+  </ng-template>
+  <ion-item>
+    <ion-input formControlName="city" i18n-label label="Oras" labelPlacement="floating"></ion-input>
+  </ion-item>
+  <ion-item>
+    <ion-input formControlName="street" i18n-label label="Strada" labelPlacement="floating"></ion-input>
+  </ion-item>
+  <ion-item>
+    <ion-input formControlName="streetNumber" i18n-label label="Numar" labelPlacement="floating"></ion-input>
+  </ion-item>
+  <ion-item>
+    <ion-input formControlName="postCode" i18n-label label="Cod postal" labelPlacement="floating"></ion-input>
+  </ion-item>
+</form>

@@ -1,0 +1,7 @@
+{
+  "name": "traveler-ui",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

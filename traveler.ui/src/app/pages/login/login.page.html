@@ -1,0 +1,75 @@
+<ion-content>
+  <ion-grid class="ion-margin-top">
+    <ion-row class="ion-justify-content-center">
+      <ion-col size-lg="4" size-md="6" size-sm="8" size-xs="12">
+        <ion-card>
+          <ion-card-header>
+            <ion-card-title>Login</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            <form (ngSubmit)="onLogin()" [formGroup]="loginForm" class="login-form">
+              <ion-item class="styled-item">
+                <ion-label position="floating">Email</ion-label>
+                <ion-input type="email" formControlName="email"></ion-input>
+              </ion-item>
+              <ion-note color="danger" *ngIf="email?.invalid && (email?.dirty || email?.touched)">
+                <ion-text *ngIf="email?.errors?.['required']">Email-ul este obligatoriu</ion-text>
+                <ion-text *ngIf="email?.errors?.['email']">Introduceti un e-mail valid</ion-text>
+              </ion-note>
+
+              <ion-item class="styled-item">
+                <ion-label position="floating">Parola</ion-label>
+                <ion-input type="password" formControlName="password"></ion-input>
+              </ion-item>
+              <ion-note color="danger" *ngIf="password?.invalid && (password?.dirty || password?.touched)">
+                <ion-text *ngIf="password?.errors?.['required']">Parola este obligatorie</ion-text>
+                <ion-text *ngIf="password?.errors?.['minlength']">Prola trebuie sa contina cel putin 6 caractere
+                </ion-text>
+              </ion-note>
+
+              <ion-button expand="block" type="submit" [disabled]="loginForm.invalid" class="login-button">Login
+              </ion-button>
+
+              <ion-text class="forgot-password" color="medium" id="forgot-pwd-button">
+                Ai uitat parola?
+              </ion-text>
+              <ion-text class="forgot-password" color="medium" (click)="onRegisterClicked()">
+                Inregistrare
+              </ion-text>
+            </form>
+          </ion-card-content>
+        </ion-card>
+        <img src="assets/travel_background.svg">
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <ion-modal trigger="forgot-pwd-button" [keepContentsMounted]="true" style="--max-width:  430px; --max-height: 370px">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar>
+          <ion-buttons slot="end">
+            <ion-button (click)="cancel()">Anulare</ion-button>
+          </ion-buttons>
+          <ion-title>Reseteaza parola</ion-title>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content class="ion-padding">
+        <form [formGroup]="forgotPwdForm" (ngSubmit)="sendForgotPwdMail()">
+          <ion-item>
+<!--            <ion-label>Email</ion-label>-->
+            <ion-input label="E-mail" formControlName="email"></ion-input>
+          </ion-item>
+          <ion-grid>
+            <ion-row class="ion-justify-content-center">
+              <ion-col size="3">
+                <ion-button type="submit" [disabled]="forgotPwdForm.invalid">Trimite</ion-button>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+        </form>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+</ion-content>

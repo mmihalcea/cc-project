@@ -1,0 +1,70 @@
+<p-dataView *ngIf="reviews" #dv [value]="reviews" [paginator]="true" [rows]="5" filterBy="description"
+            layout="list">
+  <ng-template #header>
+    <!--    <div class="flex flex-column md:flex-row md:justify-content-between">-->
+    <!--      <p-dropdown [options]="sortOptions" [(ngModel)]="sortKey" placeholder="Sort By Price" (onChange)="onSortChange($event)" styleClass="p-mb-2 p-mb-md-0"></p-dropdown>-->
+    <ion-grid>
+      <ion-row>
+        <ion-col size-md="3">
+          <ion-button (click)="showDialog()">Adauga recenzie</ion-button>
+        </ion-col>
+        <ion-col size-md="3" offset-md="2">
+          <ion-input label="Cautare recenzie" fill="outline" placeholder="Descriere recenzie..."
+                     (input)="dv.filter($any($event.target).value)"></ion-input>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+
+  </ng-template>
+  <ng-template #list let-reviews>
+    <div class="col-12 my-1" *ngFor="let review of reviews">
+      <h4 class="mt-1">{{ review.title }}</h4>
+      <p style="line-break: anywhere">{{ review.description }}</p>
+      <div class="flex justify-content-between">
+        <div class="inline-flex align-items-center details-label">
+          <i class="pi pi-user mr-1"></i>
+          <p>{{ review.user.fullName }}</p>
+        </div>
+        <div class="inline-flex align-items-center details-label">
+          <i class="pi pi-clock mr-1"></i>
+          <p>{{ review.datePosted | date: 'dd/MM/yyy HH:mm:ss' }}</p>
+        </div>
+      </div>
+      <p-rating [readonly]="true" [ngModel]="review.rating"></p-rating>
+    </div>
+  </ng-template>
+  <ng-template #empty>
+    Nicio inregistrare
+
+  </ng-template>
+</p-dataView>
+
+<ion-modal [isOpen]="displayDialog">
+  <ng-template>
+    <ion-header>
+      <ion-toolbar>
+        <ion-title>Adaugare recenzie</ion-title>
+        <ion-buttons slot="end">
+          <ion-button (click)="hideDialog()">Inchide</ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+    <ion-content class="ion-padding">
+      <form [formGroup]="reviewForm" (ngSubmit)="onSubmit()">
+
+        <ion-item>
+          <p-rating id="rating" formControlName="rating"></p-rating>
+        </ion-item>
+        <ion-item>
+          <ion-input formControlName="title" label="Titlu">
+          </ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-textarea formControlName="description" label="Descriere"></ion-textarea>
+        </ion-item>
+
+        <ion-button type="submit">Adauagre recenzie</ion-button>
+      </form>
+    </ion-content>
+  </ng-template>
+</ion-modal>

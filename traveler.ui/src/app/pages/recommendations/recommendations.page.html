@@ -1,0 +1,57 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-toggle>
+        <ion-button fill="clear">
+          <ion-icon name="menu-outline" slot="icon-only"></ion-icon>
+        </ion-button>
+      </ion-menu-toggle>
+    </ion-buttons>
+    <ion-title>Recomandari</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" color="light">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Recomandari</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-grid class="grid-wrapper">
+    <ion-row class="full-height-row">
+      <ion-col size-lg="6" size-md="6" size-sm="6" size-xs="12" size-xl="4"
+               *ngFor="let attraction of attractions?.content">
+        <ion-card [routerLink]="['/attractions', attraction.id]">
+          <img class="card-cover" [src]="'data:image/jpg;base64,'+ attraction.image" [alt]="attraction.title"/>
+          <ion-card-header>
+            <ion-card-title class="text-truncate">{{ attraction.title }}</ion-card-title>
+            <ion-card-subtitle>{{ attraction.attractionType.name }}</ion-card-subtitle>
+          </ion-card-header>
+
+          <ion-card-content>
+            <ion-grid class="ion-no-padding">
+              <ion-row class="ion-justify-content-between ion-align-items-center">
+                <ion-col size-md="7" class="ion-no-padding">
+                  <p *ngIf="attraction.priceUnit;else other_content">RON {{ attraction.price }}
+                    / {{ attraction.priceUnit.name }}</p>
+                  <ng-template #other_content><p>RON {{ attraction.price }}</p></ng-template>
+                </ion-col>
+                <ion-col size-md="4">
+                  <p-rating readonly="true" [ngModel]="attraction.rating"></p-rating>
+                </ion-col>
+              </ion-row>
+            </ion-grid>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+    <ion-row class="ion-align-items-end">
+      <ion-col>
+        <p-paginator [first]="1" [rows]="attractions?.pageSize" [totalRecords]="attractions?.totalElements"
+                     [rowsPerPageOptions]="[12, 24, 36]" (onPageChange)="pageUpdated($event)"/>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+</ion-content>

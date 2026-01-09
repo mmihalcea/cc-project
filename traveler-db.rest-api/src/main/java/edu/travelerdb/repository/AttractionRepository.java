@@ -1,0 +1,13 @@
+package edu.travelerdb.repository;
+
+import edu.travelerdb.domain.Attraction;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+
+@Repository
+public interface AttractionRepository extends JpaRepository<Attraction, Long> {
+
+    List<Attraction> findByOwnerId(Long UserId);
+}

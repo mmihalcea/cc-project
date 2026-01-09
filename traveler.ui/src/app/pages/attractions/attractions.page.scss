@@ -1,0 +1,43 @@
+
+.card-cover {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+}
+
+.full-height-row {
+  min-height: 77vh;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.grid-wrapper {
+  flex: 1 !important;
+  overflow-y: auto;
+}
+
+p-paginator {
+  align-self: flex-end;
+}
+
+ion-item-divider {
+  min-height: 0;
+}
+
+.text-truncate {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.p-rating{
+  justify-content: end;
+}
+
+.p-rating-option-active .p-rating-icon {
+  color: #ffc409 !important;
+}

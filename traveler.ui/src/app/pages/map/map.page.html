@@ -1,0 +1,36 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-toggle>
+        <ion-button fill="clear">
+          <ion-icon name="menu-outline" slot="icon-only"></ion-icon>
+        </ion-button>
+      </ion-menu-toggle>
+    </ion-buttons>
+    <ion-title>Harta</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div id="ol-map" class="map-container">
+  </div>
+  <!-- Popup container -->
+  <div id="popup" class="ol-popup" [hidden]="!popupData">
+    <ion-card class="popup-card">
+      <img class="card-cover" [src]="'data:image/jpg;base64,'+ popupData?.image" [alt]="popupData?.title"/>
+      <ion-card-header>
+        <ion-card-title>{{ popupData?.title }}</ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+        <strong>Pret: {{ popupData?.price }}</strong>
+      </ion-card-content>
+      <ion-button fill="clear" (click)="closePopup($event)">Inchide</ion-button>
+      <ion-button [routerLink]="['/attractions/' + popupData?.id]">Detalii</ion-button>
+    </ion-card>
+  </div>
+
+</ion-content>
+
+
+
