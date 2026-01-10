@@ -1,0 +1,19 @@
+{{- if .Values.portainer.enabled }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: portainer
+  namespace: {{ .Values.namespace }}
+  labels:
+    app: portainer
+    {{- include "traveler.labels" . | nindent 4 }}
+spec:
+  type: NodePort
+  ports:
+    - port: {{ .Values.portainer.port }}
+      targetPort: {{ .Values.portainer.port }}
+      nodePort: {{ .Values.portainer.nodePort }}
+      protocol: TCP
+  selector:
+    app: portainer
+{{- end }}

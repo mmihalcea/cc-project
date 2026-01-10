@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: traveler-business
+  namespace: {{ .Values.namespace }}
+  labels:
+    app: traveler-business
+    {{- include "traveler.labels" . | nindent 4 }}
+spec:
+  type: NodePort
+  ports:
+    - port: {{ .Values.business.port }}
+      targetPort: {{ .Values.business.port }}
+      nodePort: {{ .Values.business.nodePort }}
+      protocol: TCP
+  selector:
+    app: traveler-business

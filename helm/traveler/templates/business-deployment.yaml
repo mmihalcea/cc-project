@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: traveler-business
+  namespace: {{ .Values.namespace }}
+  labels:
+    app: traveler-business
+    {{- include "traveler.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.business.replicas }}
+  selector:
+    matchLabels:
+      app: traveler-business
+  template:
+    metadata:
+      labels:
+        app: traveler-business
+    spec:
+      containers:
+        - name: traveler-business
+          image: {{ .Values.business.image }}
+          imagePullPolicy: {{ .Values.business.imagePullPolicy }}
+          ports:
+            - containerPort: {{ .Values.business.port }}
+          env:
+            - name: TRAVELER_DB_URL
+              value: http://traveler-db:{{ .Values.db.port }}
+            - name: TRAVELER_AUTH_URL
+              value: http://traveler-auth:{{ .Values.auth.port }}
+            - name: JWT_SECRET
+              value: {{ .Values.auth.jwtSecret }}
+          readinessProbe:
+            tcpSocket:
+              port: {{ .Values.business.port }}
+            initialDelaySeconds: 60
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket:
+              port: {{ .Values.business.port }}
+            initialDelaySeconds: 90
+            periodSeconds: 20
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "250m"
+            limits:
+              memory: "512Mi"
+              cpu: "500m"

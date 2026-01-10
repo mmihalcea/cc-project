@@ -121,7 +121,7 @@ export class AddAttractionDialogComponent implements OnInit {
           this.ownerSelectionChanged([data.attractionData.owner])
         }
 
-        data.attractionData.policies.forEach(policy => {
+        data.attractionData.policies?.forEach(policy => {
           let selectedPolicy = {
             id: policy.id,
             typeId: policy.typeId,

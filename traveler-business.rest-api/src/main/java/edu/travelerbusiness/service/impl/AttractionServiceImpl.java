@@ -57,8 +57,10 @@ public class AttractionServiceImpl implements AttractionService {
         List<AttractionPolicyTypeResponse> policyTypes = travelerDbClient.getAttractionPolicyTypes();
         List<IdNameResponse> priceUnits = travelerDbClient.getPriceUnits();
         List<CountyResponse> counties = travelerDbClient.getCounties();
+        List<IdNameResponse> owners = travelerDbClient.getOwners();
 
-        return new UpdateAttractionDataResponse(attraction, types, facilities, policyTypes, priceUnits, counties);
+        AddAttractionDataResponse formData = new AddAttractionDataResponse(types, facilities, policyTypes, priceUnits, counties, owners);
+        return new UpdateAttractionDataResponse(formData, attraction);
     }
 
     @Override

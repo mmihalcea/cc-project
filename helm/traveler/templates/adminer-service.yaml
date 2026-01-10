@@ -1,0 +1,19 @@
+{{- if .Values.adminer.enabled }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: adminer
+  namespace: {{ .Values.namespace }}
+  labels:
+    app: adminer
+    {{- include "traveler.labels" . | nindent 4 }}
+spec:
+  type: NodePort
+  ports:
+    - port: {{ .Values.adminer.port }}
+      targetPort: {{ .Values.adminer.port }}
+      nodePort: {{ .Values.adminer.nodePort }}
+      protocol: TCP
+  selector:
+    app: adminer
+{{- end }}

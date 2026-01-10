@@ -1,0 +1,19 @@
+{{- if .Values.monitoring.enabled }}
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: prometheus-pvc
+  namespace: {{ .Values.namespace }}
+  labels:
+    app: prometheus
+    {{- include "traveler.labels" . | nindent 4 }}
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: {{ .Values.monitoring.prometheus.storage.size }}
+  {{- if .Values.monitoring.prometheus.storage.className }}
+  storageClassName: {{ .Values.monitoring.prometheus.storage.className }}
+  {{- end }}
+{{- end }}

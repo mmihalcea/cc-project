@@ -1,0 +1,83 @@
+# Global settings
+namespace: traveler
+
+# PostgreSQL Database
+postgres:
+  image: postgis/postgis:15-3.3
+  database: traveler
+  username: postgres
+  password: postgres
+  port: 5432
+  storage:
+    size: 1Gi
+    className: hostpath
+
+# Authentication Microservice
+auth:
+  image: traveler-auth:latest
+  imagePullPolicy: IfNotPresent
+  replicas: 1
+  port: 8080
+  nodePort: 30080
+  jwtSecret: "404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970"
+
+# Database Access Microservice
+db:
+  image: traveler-db:latest
+  imagePullPolicy: IfNotPresent
+  replicas: 1
+  port: 8081
+  nodePort: 30081
+
+# Business Logic Microservice
+business:
+  image: traveler-business:latest
+  imagePullPolicy: IfNotPresent
+  replicas: 1
+  port: 8082
+  nodePort: 30082
+
+# Frontend UI
+ui:
+  image: traveler-ui:latest
+  imagePullPolicy: IfNotPresent
+  replicas: 1
+  port: 80
+  nodePort: 30100
+
+# Adminer - Database Management GUI
+adminer:
+  enabled: true
+  image: adminer:latest
+  port: 8080
+  nodePort: 30090
+
+# Portainer - Cluster Management GUI
+portainer:
+  enabled: true
+  image: portainer/portainer-ce:latest
+  port: 9000
+  nodePort: 30900
+  storage:
+    size: 1Gi
+    className: hostpath
+
+# Monitoring
+monitoring:
+  enabled: true
+  prometheus:
+    image: prom/prometheus:latest
+    port: 9090
+    nodePort: 30909
+    storage:
+      size: 2Gi
+      className: hostpath
+  grafana:
+    image: grafana/grafana:latest
+    port: 3000
+    nodePort: 30300
+    adminUser: admin
+    adminPassword: admin
+    storage:
+      size: 1Gi
+      className: hostpath

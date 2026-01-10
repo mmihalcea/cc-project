@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: traveler-db
+  namespace: {{ .Values.namespace }}
+  labels:
+    app: traveler-db
+    {{- include "traveler.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.db.replicas }}
+  selector:
+    matchLabels:
+      app: traveler-db
+  template:
+    metadata:
+      labels:
+        app: traveler-db
+    spec:
+      containers:
+        - name: traveler-db
+          image: {{ .Values.db.image }}
+          imagePullPolicy: {{ .Values.db.imagePullPolicy }}
+          ports:
+            - containerPort: {{ .Values.db.port }}
+          env:
+            - name: SPRING_DATASOURCE_URL
+              value: jdbc:postgresql://postgres:{{ .Values.postgres.port }}/{{ .Values.postgres.database }}
+            - name: SPRING_DATASOURCE_USERNAME
+              value: {{ .Values.postgres.username }}
+            - name: SPRING_DATASOURCE_PASSWORD
+              value: {{ .Values.postgres.password }}
+          readinessProbe:
+            tcpSocket:
+              port: {{ .Values.db.port }}
+            initialDelaySeconds: 60
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket:
+              port: {{ .Values.db.port }}
+            initialDelaySeconds: 90
+            periodSeconds: 20
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "250m"
+            limits:
+              memory: "512Mi"
+              cpu: "500m"
