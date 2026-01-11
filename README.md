@@ -273,6 +273,7 @@ kubectl delete namespace traveler
 ## Authors
 
 - Eduard Neagu
+- Marius Mihalcea
 
 ## License
 
